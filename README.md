@@ -1,6 +1,15 @@
 # tf-molecule-ec2-instance-aws
 
-EC2 instance with IAM role and instance profile.
+Provisions an EC2 instance wired to a dedicated IAM role and instance profile, composed from PlatformStackPulse atom modules.
+
+## Features
+
+- **Composed EC2 stack** — creates an EC2 instance, its IAM role, and an instance profile as one cohesive unit (`tf-atom-ec2-instance-aws` + `tf-atom-iam-role-aws` + `tf-atom-iam-instance-profile-aws`).
+- **Least-privilege identity** — the instance runs under its own IAM role (EC2 `sts:AssumeRole` trust) attached via an instance profile, ready for you to grant scoped permissions.
+- **Configurable compute** — set `ami`, `instance_type`, `subnet_id`, security groups, SSH `key_name`, and `user_data`.
+- **Tunable root volume** — control `root_volume_type` (default `gp3`) and `root_volume_size` (default 20 GB).
+- **Detailed monitoring** — CloudWatch detailed monitoring on by default (`monitoring_enabled`).
+- **tf-label conventions** — consistent naming and tagging via `module.this`, with a global `enabled` switch to create nothing when disabled.
 
 ## Usage
 
@@ -8,14 +17,17 @@ EC2 instance with IAM role and instance profile.
 module "server" {
   source = "git::https://github.com/PlatformStackPulse/tf-molecule-ec2-instance-aws.git?ref=v1.0.0"
 
+  # tf-label naming
   namespace   = "psp"
   environment = "prod"
   name        = "web-server"
 
-  ami           = "ami-0c55b159cbfafe1f0"
-  instance_type = "t3.small"
-  subnet_id     = module.vpc.private_subnet_ids[0]
+  # required inputs
+  ami       = "ami-0c55b159cbfafe1f0"
+  subnet_id = module.vpc.private_subnet_ids[0]
 
+  # optional inputs
+  instance_type          = "t3.small"
   vpc_security_group_ids = [module.sg.security_group_id]
 }
 ```
@@ -88,3 +100,20 @@ No resources.
 | <a name="output_public_ip"></a> [public\_ip](#output\_public\_ip) | Public IP of the instance (if assigned) |
 | <a name="output_role_arn"></a> [role\_arn](#output\_role\_arn) | ARN of the instance IAM role |
 <!-- END_TF_DOCS -->
+
+## Tests
+
+Unit tests use a mock AWS provider (`mock_provider "aws" {}`) and run entirely at `plan` time — no AWS credentials or real resources required. They assert on plan-known values only (the tf-label `enabled` flag and input pass-throughs), avoiding computed arn/id attributes that are unknown under a mock provider.
+
+```bash
+# Unit tests (mocked — no AWS credentials)
+make test-unit
+# or directly:
+terraform init -backend=false
+terraform test -test-directory=tests/unit
+
+# Integration tests (require real AWS credentials)
+make test-integration
+# or directly:
+terraform test -test-directory=tests/integration
+```
