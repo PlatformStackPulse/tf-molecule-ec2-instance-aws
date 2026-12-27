@@ -24,7 +24,7 @@ Provisions an EC2 instance wired to a dedicated IAM role and instance profile, c
 
 ```hcl
 module "server" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-ec2-instance-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-ec2-instance-aws.git?ref=v1.1.1"
 
   # tf-label naming
   namespace   = "psp"
@@ -57,9 +57,9 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_instance"></a> [instance](#module\_instance) | git::https://github.com/PlatformStackPulse/tf-atom-ec2-instance-aws.git | f9d18b7922b7549fbc873c30093a86c9ce271dfa |
-| <a name="module_instance_profile"></a> [instance\_profile](#module\_instance\_profile) | git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git | 9194be06a01e7a064ec24c87956d59cab42719f8 |
-| <a name="module_role"></a> [role](#module\_role) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git | c6bc7003dc846b588c7334180f80217a3bad08f1 |
+| <a name="module_instance"></a> [instance](#module\_instance) | git::https://github.com/PlatformStackPulse/tf-atom-ec2-instance-aws.git | v1.1.0 |
+| <a name="module_instance_profile"></a> [instance\_profile](#module\_instance\_profile) | git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git | v1.1.0 |
+| <a name="module_role"></a> [role](#module\_role) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git | v1.1.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
 
 ### Resources

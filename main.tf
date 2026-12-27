@@ -1,6 +1,6 @@
 # Molecule: EC2 Instance with IAM Role and Instance Profile
 module "role" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=c6bc7003dc846b588c7334180f80217a3bad08f1"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=v1.1.0"
 
   context    = module.this.context
   attributes = ["ec2"]
@@ -15,7 +15,7 @@ module "role" {
 }
 
 module "instance_profile" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git?ref=9194be06a01e7a064ec24c87956d59cab42719f8"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-instance-profile-aws.git?ref=v1.1.0"
 
   context   = module.this.context
   role_name = module.role.role_name
@@ -24,7 +24,7 @@ module "instance_profile" {
 }
 
 module "instance" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-ec2-instance-aws.git?ref=f9d18b7922b7549fbc873c30093a86c9ce271dfa"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-ec2-instance-aws.git?ref=v1.1.0"
 
   context                = module.this.context
   ami                    = var.ami
